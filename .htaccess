@@ -1,0 +1,10 @@
+DirectoryIndex index.html
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^$ /contact [R=301,L]
+  RewriteRule ^index\.html$ /contact [R=301,L]
+  RewriteCond %{THE_REQUEST} \s/+contact\.html(?:[?\s]) [NC]
+  RewriteRule ^contact\.html$ /contact [R=301,L]
+  RewriteRule ^contact/$ /contact [R=301,L]
+  RewriteRule ^contact$ contact.html [END]
+</IfModule>
